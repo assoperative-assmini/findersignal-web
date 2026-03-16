@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account & Billing | FinderSignal App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body data-require-auth="true" data-page="billing">
+    <nav class="main-nav"><div class="shell"><a class="brand" href="/">FinderSignal</a><div class="app-tabs"><a href="/app/dashboard">Dashboard</a><a href="/app/new-analysis">New Analysis</a><a href="/app/runs">Runs</a><a href="/app/saved-outputs">Saved Outputs</a><a class="active" href="/app/account-billing">Account/Billing</a></div><div class="nav-cta"><span class="inline-link" data-user-email>-</span><button class="primary" data-logout type="button">Log out</button></div></div></nav>
+    <main class="shell page-layout">
+      <header class="app-header"><h1 class="app-title">Account & Billing</h1><p class="section-sub">Plan status, usage envelope, and upgrade controls.</p></header>
+      <section class="grid two">
+        <article class="card"><h3>Current plan</h3><p id="billingPlan">Free Trial</p><p class="help-text">1 analysis included before full unlock prompts.</p></article>
+        <article class="card"><h3>Usage</h3><p id="billingUsage">0 / 1 analyses used</p><p class="help-text">History/export locked until upgrade.</p></article>
+        <article class="card"><h3>Upgrade</h3><p>Move to Pro for full Opportunity Board, complete briefs/packs, history, and export.</p><button id="upgradeBtn" class="button-primary" type="button">Upgrade to Pro</button></article>
+        <article class="card"><h3>Billing state</h3><p id="billingState">No active billing profile configured.</p><p class="help-text">Payment integration stub; full billing integration tracked in FIN-29.</p></article>
+      </section>
+    </main>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>

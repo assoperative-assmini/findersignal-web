@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Analysis | FinderSignal App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-require-auth="true" data-page="new-analysis">
+    <nav class="main-nav workspace-nav">
+      <div class="shell">
+        <a class="brand" href="/">FinderSignal</a>
+        <div class="app-tabs">
+          <a href="/app/dashboard">Dashboard</a>
+          <a class="active" href="/app/new-analysis">New Analysis</a>
+          <a href="/app/runs">Runs</a>
+          <a href="/app/saved-outputs">Saved Outputs</a>
+          <a href="/app/account-billing">Account/Billing</a>
+        </div>
+        <div class="nav-cta">
+          <span class="inline-link" data-user-email>-</span>
+          <button class="primary" data-logout type="button">Log out</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bg-layer bg-layer-a"></div>
+    <div class="bg-layer bg-layer-b"></div>
+
+    <main class="app-shell workspace-app-shell">
+      <header class="hero">
+        <p class="eyebrow">New Analysis</p>
+        <h1>Turn audience noise into credible product bets.</h1>
+        <p class="hero-copy">
+          Paste a public creator profile URL to generate a Demand Map, ranked opportunities, product briefs, and launch assets in one flow.
+        </p>
+        <p id="newAnalysisGate" class="hint"></p>
+      </header>
+
+      <section class="panel input-panel">
+        <form id="analysisForm" class="input-form">
+          <label for="profileUrl">Public Creator Profile URL</label>
+          <div class="input-row">
+            <input id="profileUrl" name="profileUrl" placeholder="https://instagram.com/creator" required />
+            <button type="submit">Analyze</button>
+          </div>
+          <p id="hint" class="hint">Supported: Instagram, TikTok, YouTube, X, Reddit</p>
+          <div class="trust-row">
+            <span class="trust-pill">Signal-backed scoring</span>
+            <span class="trust-pill">Transparent confidence</span>
+            <span class="trust-pill">Action-ready output</span>
+          </div>
+          <button id="retryBtn" class="retry-btn hidden" type="button">Retry Analysis</button>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="loadingPanel" class="panel hidden">
+        <h2>Analyzing creator signal...</h2>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <p id="progressLabel" class="hint"></p>
+        <ul id="timeline" class="timeline"></ul>
+        <p class="loading-copy">Collecting audience evidence, scoring demand clusters, and compiling go-to-market artifacts.</p>
+      </section>
+
+      <section id="qualityPanel" class="panel quality-panel hidden">
+        <h2>Ingestion Quality Gate</h2>
+        <p id="qualityStatus" class="hint"></p>
+        <p id="warningBanner" class="warning hidden" role="status"></p>
+      </section>
+
+      <section id="resultMeta" class="panel meta-panel hidden">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Profile</span>
+            <strong id="metaProfile">-</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Platform</span>
+            <strong id="metaPlatform">-</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Analyzed</span>
+            <strong id="metaTime">-</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Opportunities</span>
+            <strong id="metaOpportunityCount">-</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Signal Strength</span>
+            <strong id="metaSignal">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <article class="panel">
+          <h2>Run Actions</h2>
+          <p class="hint">Save and export are unlocked on Pro after first value.</p>
+          <div class="trust-row">
+            <button id="saveRunBtn" type="button">Save Output</button>
+            <button id="exportRunBtn" type="button">Export JSON</button>
+          </div>
+          <p id="actionState" class="hint"></p>
+        </article>
+
+        <div class="grid two-col">
+          <article class="panel">
+            <h2>Demand Map</h2>
+            <div id="demandClusters" class="cluster-filters"></div>
+            <div id="demandMap" class="demand-map"></div>
+            <p id="demandMapState" class="hint hidden"></p>
+          </article>
+
+          <article class="panel">
+            <h2>Opportunity Board</h2>
+            <div id="opportunityBoard" class="opportunity-board"></div>
+            <p id="insufficientState" class="hint hidden">No ranked opportunities met minimum evidence thresholds.</p>
+            <p id="boardState" class="hint hidden"></p>
+            <div id="backlogBoard" class="backlog-board hidden"></div>
+          </article>
+        </div>
+
+        <article class="panel detail-panel">
+          <div class="detail-header">
+            <h2 id="detailTitle">Opportunity Detail</h2>
+            <div class="tab-row">
+              <button id="briefTab" class="tab active" type="button">Product Brief</button>
+              <button id="launchTab" class="tab" type="button">Launch Pack</button>
+            </div>
+          </div>
+          <div id="detailBody" class="detail-body"></div>
+        </article>
+      </section>
+
+      <section id="evidenceSheet" class="evidence-sheet hidden" aria-hidden="true">
+        <div class="evidence-sheet-card">
+          <div class="evidence-sheet-header">
+            <h2>Evidence</h2>
+            <button id="closeEvidenceBtn" type="button">Close</button>
+          </div>
+          <div id="evidenceSheetBody" class="evidence-sheet-body"></div>
+        </div>
+      </section>
+
+      <section id="paywallPanel" class="panel quality-panel hidden" aria-live="polite">
+        <h2>Upgrade to unlock this action</h2>
+        <p id="paywallMessage" class="hint"></p>
+        <div class="trust-row">
+          <a class="button-primary inline-link" href="/app/account-billing">Upgrade to Pro</a>
+          <a class="button-secondary inline-link" href="/pricing">View pricing</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/site.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

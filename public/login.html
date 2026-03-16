@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | FinderSignal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body data-auth-page="true">
+    <nav class="main-nav"><div class="shell"><a class="brand" href="/">FinderSignal</a><div class="nav-links"><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></div><div class="nav-cta"><a class="secondary" href="/signup">Sign up</a></div></div></nav>
+    <main class="auth-wrap shell">
+      <form id="loginForm" class="card auth-card">
+        <h1>Login</h1>
+        <p>Access your FinderSignal workspace.</p>
+        <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required /></div>
+        <div class="form-actions"><button class="button-primary" type="submit">Continue</button><a class="button-secondary inline-link" href="/signup">Create account</a></div>
+        <p class="help-text">Local auth stub for FIN-28 routing. Full auth/session hardening follows in FIN-29.</p>
+      </form>
+    </main>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>

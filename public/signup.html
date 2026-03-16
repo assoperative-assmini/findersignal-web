@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | FinderSignal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body data-auth-page="true">
+    <nav class="main-nav"><div class="shell"><a class="brand" href="/">FinderSignal</a><div class="nav-links"><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></div><div class="nav-cta"><a class="secondary" href="/login">Login</a></div></div></nav>
+    <main class="auth-wrap shell">
+      <form id="signupForm" class="card auth-card">
+        <h1>Create your FinderSignal account</h1>
+        <p>Sign up, run first analysis, then decide on upgrade.</p>
+        <div class="field"><label for="signupEmail">Work email</label><input id="signupEmail" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="signupPassword">Password</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" required /></div>
+        <div class="field"><label for="signupPlan">Starting plan</label><select id="signupPlan" name="plan"><option value="trial">Free / Trial</option><option value="pro">Pro</option></select></div>
+        <div class="form-actions"><button class="button-primary" type="submit">Create account</button><a class="button-secondary inline-link" href="/login">I already have an account</a></div>
+        <p class="help-text">Trial path is first-value first: 1 analysis with limited previews before paywall triggers.</p>
+      </form>
+    </main>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>

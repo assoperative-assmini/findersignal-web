@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | FinderSignal App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body data-require-auth="true" data-page="dashboard">
+    <nav class="main-nav"><div class="shell"><a class="brand" href="/">FinderSignal</a><div class="app-tabs"><a class="active" href="/app/dashboard">Dashboard</a><a href="/app/new-analysis">New Analysis</a><a href="/app/runs">Runs</a><a href="/app/saved-outputs">Saved Outputs</a><a href="/app/account-billing">Account/Billing</a></div><div class="nav-cta"><span class="inline-link" data-user-email>-</span><button class="primary" data-logout type="button">Log out</button></div></div></nav>
+    <main class="shell page-layout">
+      <header class="app-header"><h1 class="app-title">Dashboard</h1><p class="section-sub">Organized workspace for recent analyses and monetization opportunities.</p></header>
+      <section class="metrics">
+        <article class="metric"><strong id="metricRecentRuns">0</strong><span>Recent runs</span></article>
+        <article class="metric"><strong id="metricLastProfile">-</strong><span>Last analyzed profile</span></article>
+        <article class="metric"><strong id="metricOpportunities">0</strong><span>Opportunities generated</span></article>
+        <article class="metric"><strong id="metricSavedOutputs">0</strong><span>Saved outputs</span></article>
+      </section>
+      <section id="dashboardPlanGate" class="notice"></section>
+      <section class="grid two">
+        <article class="card"><h3>Continue where you left off</h3><p>Resume your latest run and move from signal evidence to launch assets.</p><a class="button-primary inline-link" href="/app/new-analysis">Start new analysis</a></article>
+        <article class="card"><h3>Upgrade path</h3><p>Unlock full Product Brief, Launch Pack, history, and export capabilities with Pro.</p><a class="button-secondary inline-link" href="/app/account-billing">View billing</a></article>
+      </section>
+      <section id="dashboardRecentRuns" class="grid two"></section>
+    </main>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>

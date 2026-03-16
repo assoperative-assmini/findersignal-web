@@ -1,0 +1,17 @@
+{
+  "name": "findersignalweb",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --loader ts-node/esm test/**/*.test.ts",
+    "demo": "node --loader ts-node/esm src/demo.ts",
+    "start": "node --loader ts-node/esm src/web/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.2"
+  }
+}
